@@ -1,0 +1,10 @@
+0 -> zero
+7 -> seven
+14 -> fourteen
+42 -> forty-two
+100 -> one hundred
+305 -> three hundred five
+1234 -> one thousand two hundred thirty-four
+1000000 -> one million
+-25 -> minus twenty-five
+abc -> Invalid input
