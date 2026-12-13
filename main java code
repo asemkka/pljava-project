@@ -1,0 +1,153 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        runAllTests("all_tests.txt", "all_output.txt");
+    }
+
+    public static void runAllTests(String inputFile, String outputFile) {
+        try {
+            Scanner scanner = new Scanner(new File(inputFile));
+            PrintWriter writer = new PrintWriter(new FileWriter(outputFile));
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine().trim();
+                String result = convertToWords(line);
+                writer.println(line + " -> " + result);
+                System.out.println(line + " -> " + result);
+            }
+
+            scanner.close();
+            writer.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Файл не найден");
+        } catch (IOException e) {
+            System.out.println("Ошибка записи в файл");
+        }
+    }
+
+    public static String convertToWords(String text) {
+        int num;
+        try {
+            num = Integer.parseInt(text);
+        } catch (Exception e) {
+            return "Invalid input";
+        }
+
+        if (num == 0) {
+            return "zero";
+        }
+        if (num < 0) {
+            return "minus " + convertPositive(-num);
+        }
+        return convertPositive(num);
+    }
+
+    public static String convertPositive(int num) {
+        if (num < 100) {
+            return belowHundred(num);
+        } else if (num < 1000) {
+            return hundreds(num);
+        } else if (num < 1000000) {
+            return thousands(num);
+        } else {
+            return millions(num);
+        }
+    }
+
+    public static String belowHundred(int num) {
+        if (num < 10) {
+            return unit(num);
+        } else if (num < 20) {
+            return teen(num);
+        } else {
+            int t = num / 10;
+            int u = num % 10;
+            if (u == 0) {
+                return tens(t);
+            }
+            return tens(t) + "-" + unit(u);
+        }
+    }
+
+    public static String hundreds(int num) {
+        int h = num / 100;
+        int rest = num % 100;
+        String res = unit(h) + " hundred";
+        if (rest > 0) {
+            res = res + " " + belowHundred(rest);
+        }
+        return res;
+    }
+
+    public static String thousands(int num) {
+        int th = num / 1000;
+        int rest = num % 1000;
+        String res = convertPositive(th) + " thousand";
+        if (rest > 0) {
+            res = res + " " + convertPositive(rest);
+        }
+        return res;
+    }
+
+    public static String millions(int num) {
+        int m = num / 1000000;
+        int rest = num % 1000000;
+        String res = convertPositive(m) + " million";
+        if (rest > 0) {
+            res = res + " " + convertPositive(rest);
+        }
+        return res;
+    }
+
+    public static String unit(int d) {
+        switch (d) {
+            case 1: return "one";
+            case 2: return "two";
+            case 3: return "three";
+            case 4: return "four";
+            case 5: return "five";
+            case 6: return "six";
+            case 7: return "seven";
+            case 8: return "eight";
+            case 9: return "nine";
+            default: return "";
+        }
+    }
+
+    public static String teen(int n) {
+        switch (n) {
+            case 10: return "ten";
+            case 11: return "eleven";
+            case 12: return "twelve";
+            case 13: return "thirteen";
+            case 14: return "fourteen";
+            case 15: return "fifteen";
+            case 16: return "sixteen";
+            case 17: return "seventeen";
+            case 18: return "eighteen";
+            case 19: return "nineteen";
+            default: return "";
+        }
+    }
+
+    public static String tens(int t) {
+        switch (t) {
+            case 2: return "twenty";
+            case 3: return "thirty";
+            case 4: return "forty";
+            case 5: return "fifty";
+            case 6: return "sixty";
+            case 7: return "seventy";
+            case 8: return "eighty";
+            case 9: return "ninety";
+            default: return "";
+        }
+    }
+}
