@@ -2,7 +2,7 @@
 
 ## Links
 - Presentation: https://docs.google.com/presentation/d/1dJtBRa2pOOelDe29uKjIAl20UTSXYw1b8zpPwphqSWI/edit?usp=sharing
-- Video Walkthrough (20 min): [Insert 20-minute video link]
+- Video: https://youtu.be/vYMrKtxlW5w?si=OSmS_t0NCXZGRu7q
 
 ## Overview
 A Java program that reads numbers from text files (`all_tests.txt` or `input.txt`), converts them into English words, and writes the results to output files (`all_output.txt` or `output.txt`).
