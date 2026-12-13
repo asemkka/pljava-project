@@ -23,5 +23,3 @@ A Java program that reads numbers from text files (`all_tests.txt` or `input.txt
 - `input.txt` / `output.txt` — single-input and single-output files
 - `README.md` — project documentation
 
-## Screenshots
-Add screens
